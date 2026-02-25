@@ -1,0 +1,31 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python3",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/config",
+        "${workspaceFolder}/python"
+    ],
+    "files.associations": {
+        "**/python/session.json": "plaintext"
+    },
+    "chat.tools.terminal.autoApprove": {
+        "/^\"/Users/spaghetti/Desktop/majdan/Studia/sem_V/\\(śmietana\\) autonomiczne systemy informatyczne/Robot_arm/\\.venv/bin/pip\" list 2>/dev/null \\| grep -iE \"opencv\\|numpy\\|serial\\|mcp\\|fastmcp\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^\"/Users/spaghetti/Desktop/majdan/Studia/sem_V/\\(śmietana\\) autonomiczne systemy informatyczne/Robot_arm/\\.venv/bin/pip\" install numpy opencv-python pyserial fastmcp$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^\"/Users/spaghetti/Desktop/majdan/Studia/sem_V/\\(śmietana\\) autonomiczne systemy informatyczne/Robot_arm/\\.venv/bin/pip\" install numpy opencv-python pyserial && echo \"OK\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^conda info --envs && echo \"---\" && ls /Users/spaghetti/miniconda3/bin/python\\*$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    },
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingModuleSource": "none"
+    }
+}

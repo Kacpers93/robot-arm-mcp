@@ -1,0 +1,8 @@
+Folder na testy PlatformIO Unit Test Runner.
+
+Projekt Robot Arm nie zawiera zautomatyzowanych testów C++ —
+testowanie odbywa się interaktywnie przez:
+  python3 python/tools/servo_test.py   (serwa)
+  python3 python/tools/aruco_test.py   (wizja ArUco)
+
+Folder wymagany przez PlatformIO — nie usuwaj.

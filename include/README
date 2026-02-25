@@ -1,0 +1,10 @@
+Pliki nagłówkowe C++ projektu Robot Arm.
+
+  hardware.h         – deklaracje funkcji sprzętowych (serwa, sonar, ruch)
+  logic.h            – deklaracje presetów i stanów
+  mcp.h              – deklaracje parsera JSON / obsługi komend
+  config_generated.h – AUTO-GENEROWANY z config/robot_config.py przez scripts/gen_config.py
+                       Nie edytuj ręcznie — zmiany nadpisuje gen_config.py.
+
+Aby zaktualizować config_generated.h po zmianach w robot_config.py:
+  python3 scripts/gen_config.py

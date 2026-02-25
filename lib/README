@@ -1,0 +1,7 @@
+Folder na prywatne biblioteki C++ projektu (PlatformIO).
+
+Projekt Robot Arm nie używa żadnych lokalnych bibliotek —
+wszystkie zależności są pobierane przez PlatformIO z rejestru
+(zdefiniowane w platformio.ini).
+
+Folder wymagany przez PlatformIO — nie usuwaj.
