@@ -52,18 +52,39 @@ def _marker_obj_pts() -> np.ndarray:
 # ── ArUco detekcja ─────────────────────────────────────────────────────────────
 
 def _detect_aruco_all(frame: np.ndarray) -> dict:
-    """Zwraca {id: {x,y,angle_deg,corners}}."""
+    """Zwraca {id: {x,y,angle_deg,pixel_size,tvec,corners}}."""
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     corners_list, ids, _ = _DETECTOR.detectMarkers(gray)
     result = {}
     if ids is None:
         return result
+    h, w = frame.shape[:2]
+    cam = _cam_matrix(w, h)
     for corners, mid in zip(corners_list, ids.flatten()):
         c  = corners.reshape((4,2))
         cx = float(c[:,0].mean()); cy = float(c[:,1].mean())
-        tl, tr = c[0], c[1]
+        tl, tr, br, bl = c[0], c[1], c[2], c[3]
         angle = math.degrees(math.atan2(float(tr[1]-tl[1]), float(tr[0]-tl[0])))
-        result[int(mid)] = {"x":int(cx),"y":int(cy),"angle_deg":round(angle,2),"corners":c}
+        # Pixel size = average of top-edge width and left-edge height
+        px_w = float(np.linalg.norm(tr - tl))
+        px_h = float(np.linalg.norm(bl - tl))
+        pixel_size = round((px_w + px_h) / 2.0, 1)
+        # 3D position in camera frame (mm) via solvePnP – used for lateral S1 correction
+        tvec: list | None = None
+        try:
+            ok, _, tv = cv2.solvePnP(
+                _marker_obj_pts(), corners.reshape((1, 4, 2)).astype(np.float32),
+                cam, _DIST_COEFFS, flags=cv2.SOLVEPNP_IPPE_SQUARE)
+            if ok:
+                tvec = [round(float(tv[0, 0]), 1),
+                        round(float(tv[1, 0]), 1),
+                        round(float(tv[2, 0]), 1)]  # [X_lateral, Y_vert, Z_depth] mm
+        except Exception:
+            pass
+        result[int(mid)] = {
+            "x": int(cx), "y": int(cy), "angle_deg": round(angle, 2),
+            "pixel_size": pixel_size, "tvec": tvec, "corners": c,
+        }
     return result
 
 
@@ -82,8 +103,8 @@ def _markers_to_state(markers:dict, fw:int, fh:int) -> dict:
         "gripper_tip": {"detected":True,"x":grip["x"],"y":grip["y"]} if grip
                   else {"detected":False},
         "red_blobs":  red_blobs,
-        "markers":    {k:{kk:vv for kk,vv in v.items() if kk!="corners"}
-                       for k,v in markers.items()},
+        "markers":    {k: {kk: vv for kk, vv in v.items() if kk != "corners"}
+                       for k, v in markers.items()},
         "frame_width": fw, "frame_height": fh,
     }
 

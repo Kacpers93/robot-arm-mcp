@@ -31,10 +31,10 @@ SERVO_ENABLED = [True, True, True, False, True]   # S4 = nieobecny
 #               S1   S2    S3   S4    S5
 # S5 (chwytak): MIN = otwarte, MAX = zamknięte (powyżej MAX → motor stall)
 # SERVO_HOME[4] musi być == SERVO_MIN[4] (chwytak spoczynkowy = otwarty)
-SERVO_HOME  = [ 90,  60,   50,  90,  85]   # S5 home = otwarty
-SERVO_MIN   = [ 20,  10,   10,  20,  85]   # S5 min  = otwarty
-SERVO_MAX   = [160, 170,  180, 160, 135]   # S5 max  = zamknięty (granica bezpieczna)
-SERVO_LYING = [ 90,  10,   50,  90,  85]   # TODO: zmierzyć po złożeniu
+SERVO_HOME  = [ 90,  60,    0,  90,  85]   # S5 home = otwarty
+SERVO_MIN   = [ 20,   5,    0,  20,  85]   # S2 min=przód, S3 min=dół/prawo (patrzac od znacznikow
+SERVO_MAX   = [160, 110,  130, 160, 135]   # S2 max=tył,   S3 max=góra/lewo (patrzac od znacznikow)
+SERVO_LYING = [ 90,  20,    0,  90,  85]
 
 # ─── Chwytak (skróty) — WYLICZANE z tablic powyżej ────────────────────────────
 # Zmień tylko SERVO_MIN[4] / SERVO_MAX[4] — tutaj aktualizuje się samo.
@@ -94,15 +94,26 @@ TRACK_S3_START  = 60    # kąt S3 gdy S2=TRACK_S2_START [°] (z kalibracji: S2=9
 TRACK_S3_RATE   = 1.0   # ilu stopni S3 na 1° S2 (S3 maleje razem z S2)
 
 # ─── Parametry celowania (faza AIM w track_pen) ──────────────────────────────
-# S3↑ = szczypce tilted W DÓŁ (w kierunku długopisu na stole)
-# S3↓ = szczypce tilted w górę (w kierunku sufitu) ← BŁĘDNY KIERUNEK
-# S1 koryguje léwo-prawo (obót bazy); AIM_S1_SIGN = -1 jeśli koryguje w złą stronę
+# Mierzone empirycznie (log 27.02.2026):
+#   S3↑ → chwytacz przesuwa się WYŻEJ w kadrze (above_px rośnie, dalej od obiektu)
+#   S3↓ → chwytacz opada W KIERUNKU obiektu (above_px maleje)
+# S1 koryguje léwo-prawo (obrót bazy); AIM_S1_SIGN = -1 jeśli koryguje w złą stronę
 AIM_STEP_DEG     = 3      # stopni na krok korekty celowania
 AIM_TOL_PX       = 30     # tolerancja w pikselach – ID=3 musi być dosłownie nad ID=4
 AIM_MAX_ITERS    = 30     # max iteracji fazy celowania
-AIM_S1_SIGN      = 1      # flip na -1 jeśli S1 koryguje w złą stronę
+AIM_S1_SIGN      = -1     # flip na -1 jesli S1 koryguje w zla strone
 APPROACH_STEP_DEG = 3     # stopni na krok S2 w fazie dosuwa
 
+# ─── Chwytanie obiektu ────────────────────────────────────────────────────────
+# Znaczniki ArUco mają rozmiar MARKER_SIZE_MM × MARKER_SIZE_MM (mm).
+# Ramię chwyta gdy znacznik #3 (gripper) jest dokładnie GRAB_TARGET_ABOVE_MM
+# powyżej znacznika #4 (obiekt). Domyślnie 40 mm = 4 cm (~1.3 szerokości znacznika).
+# Obliczenia używają rozmiaru pikseli znacznika #0 jako skali →
+# stabilne niezależnie od nachylenia kamery.
+MARKER_SIZE_MM       = 30.0  # fizyczny rozmiar każdego znacznika ArUco [mm]
+GRAB_TARGET_ABOVE_MM = 40.0  # docelowa wysokość grippera nad obiektem [mm] (+1cm, korekta 27.02.2026)
+
 # Tuning chwytu: tilt szczypiec w dół tuż przed zamknięciem, żeby chwycić
-# trzon pióra zamiast samej końcówki. S3↑ = szczypce w dół (geometria ramienia).
-GRAB_S3_LOWER    = 14     # o ile stopni zwiększyć S3 przed zamknięciem [°]
+# trzon obiektu zamiast samej końcówki. S3↑ = szczypce w dół (geometria ramienia).
+GRAB_S3_LOWER    = 10     # o ile stopni zwiększyć S3 przed zamknięciem [°] (było 14, zmniejszono o ~0.5cm, korekta 27.02.2026)
+GRAB_S2_FLOOR_MIN = 38    # minimalne S2 podczas S3@floor fallback; poniżej tej wartości arm wchodzi w martwą strefę — force sonar grab lub stop

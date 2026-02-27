@@ -1,0 +1,273 @@
+[
+  {
+    "ts": 1772148600.0,
+    "confirmed_at": 1772148600.0,
+    "success": true,
+    "feedback": "uda\u0142o si\u0119 \u2014 troch\u0119 za g\u0142\u0119boko o 0.5cm, ale obiekt podniesiony",
+    "grabbed": true,
+    "s1_start": 90,
+    "s2_start": 90,
+    "s3_start": 60,
+    "grab_s1": 87,
+    "grab_s2": 28,
+    "grab_s3": 5,
+    "grab_vision": {
+      "dx_px": 24,
+      "above_px": 40,
+      "scale": 1.2,
+      "above_mm": 33.3,
+      "tvec3": null,
+      "tvec4": null
+    },
+    "context": {
+      "object_relation": {
+        "base_ref": {
+          "object_rel_x": 6.3812,
+          "object_rel_y": 0.3039,
+          "gripper_rel_x": -3.0663,
+          "gripper_rel_y": -13.7569
+        }
+      }
+    }
+  },
+  {
+    "ts": 1772153641.848299,
+    "confirmed_at": 1772153843.5171142,
+    "success": true,
+    "feedback": "czysty chwyt po floor-min retract, sonar 4.1cm przy chwycie i 2.9cm w home",
+    "grabbed": true,
+    "s1_start": 90,
+    "s2_start": 90,
+    "s3_start": 60,
+    "grab_s1": 87,
+    "grab_s2": 40,
+    "grab_s3": 5,
+    "grab_vision": {
+      "dx_px": 23,
+      "above_px": 97,
+      "scale": 1.173,
+      "above_mm": 82.7,
+      "tvec3": [
+        -17.3,
+        105.3,
+        536.7
+      ],
+      "tvec4": [
+        -2.1,
+        187.1,
+        590.9
+      ]
+    },
+    "held_confirmed": true,
+    "sonar_held_cm": 4.1,
+    "context": {
+      "object_relation": {
+        "object_rel_x": 6.2327,
+        "object_rel_y": 0.2216,
+        "gripper_rel_x": -1.0249,
+        "gripper_rel_y": -12.9917
+      },
+      "timestamp": null
+    }
+  },
+  {
+    "ts": 1772157923.46677,
+    "confirmed_at": 1772157962.7714539,
+    "success": true,
+    "feedback": "Czysty chwyt, floor-min przy above=7.71cm, held_home=true, sonar 5.1\u21924.6cm. Freeze fix i floor-min guard dzia\u0142aj\u0105 poprawnie.",
+    "grabbed": true,
+    "s1_start": 90,
+    "s2_start": 90,
+    "s3_start": 60,
+    "grab_s1": 90,
+    "grab_s2": 40,
+    "grab_s3": 5,
+    "grab_vision": {
+      "dx_px": 21,
+      "above_px": 90,
+      "scale": 1.167,
+      "above_mm": 77.1,
+      "tvec3": [
+        31.7,
+        111.1,
+        559.1
+      ],
+      "tvec4": [
+        51.3,
+        192.6,
+        620.3
+      ]
+    },
+    "held_confirmed": true,
+    "sonar_held_cm": 5.1,
+    "context": {
+      "object_relation": {
+        "object_rel_x": 7.1261,
+        "object_rel_y": -0.1466,
+        "gripper_rel_x": -2.1114,
+        "gripper_rel_y": -13.9883
+      },
+      "timestamp": null
+    }
+  },
+  {
+    "ts": 1772158431.225887,
+    "confirmed_at": 1772158564.391571,
+    "success": true,
+    "feedback": "Czysty chwyt z przesuni\u0119ciem bocznym. S1 90\u219299\u00b0 hill-climb, dx 302\u219220px. Floor-min in-place s2=37 dzia\u0142a poprawnie \u2014 bez skoku w g\u00f3r\u0119. sonar 3.8\u21924.7cm held_home=true.",
+    "grabbed": true,
+    "s1_start": 90,
+    "s2_start": 90,
+    "s3_start": 60,
+    "grab_s1": 99,
+    "grab_s2": 37,
+    "grab_s3": 5,
+    "grab_vision": {
+      "dx_px": 20,
+      "above_px": 94,
+      "scale": 1.187,
+      "above_mm": 79.2,
+      "tvec3": [
+        38.3,
+        108.7,
+        592.7
+      ],
+      "tvec4": [
+        56.0,
+        188.7,
+        624.7
+      ]
+    },
+    "held_confirmed": true,
+    "sonar_held_cm": 3.8,
+    "context": {
+      "object_relation": {
+        "object_rel_x": 7.151,
+        "object_rel_y": -1.453,
+        "gripper_rel_x": -1.453,
+        "gripper_rel_y": -13.4188
+      },
+      "timestamp": null
+    }
+  },
+  {
+    "ts": 1772158687.8920052,
+    "confirmed_at": 1772159338.240104,
+    "success": true,
+    "feedback": "Radar znalaz\u0142 obiekt S1=99\u00b0 dist=8.7cm. Hill-climb 99\u2192102\u00b0, dx 328\u219229px. Grab in-place s2=40, s3=5. sonar 5.1\u21925.6cm held_home=true. Kompletny pipeline radar+grab dzia\u0142a.",
+    "grabbed": true,
+    "s1_start": 90,
+    "s2_start": 90,
+    "s3_start": 60,
+    "grab_s1": 96,
+    "grab_s2": 33,
+    "grab_s3": 5,
+    "grab_vision": {
+      "dx_px": 6,
+      "above_px": 68,
+      "scale": 1.19,
+      "above_mm": 57.1,
+      "tvec3": [
+        100.3,
+        75.2,
+        553.7
+      ],
+      "tvec4": [
+        126.6,
+        146.9,
+        667.4
+      ]
+    },
+    "held_confirmed": false,
+    "sonar_held_cm": 41.0,
+    "context": {
+      "object_relation": {
+        "object_rel_x": 8.2022,
+        "object_rel_y": -0.4494,
+        "gripper_rel_x": -4.4382,
+        "gripper_rel_y": -12.809
+      },
+      "timestamp": null
+    }
+  },
+  {
+    "ts": 1772160864.022932,
+    "confirmed_at": 1772160947.8545768,
+    "success": true,
+    "feedback": "z\u0142apane idealnie, held_home=true",
+    "grabbed": true,
+    "s1_start": 90,
+    "s2_start": 90,
+    "s3_start": 60,
+    "grab_s1": 90,
+    "grab_s2": 45,
+    "grab_s3": 5,
+    "grab_vision": {
+      "dx_px": 21,
+      "above_px": 65,
+      "scale": 1.187,
+      "above_mm": 54.8,
+      "tvec3": [
+        27.1,
+        122.0,
+        565.3
+      ],
+      "tvec4": [
+        45.2,
+        181.3,
+        609.8
+      ]
+    },
+    "held_confirmed": false,
+    "sonar_held_cm": 34.8,
+    "context": {
+      "object_relation": {
+        "object_rel_x": 5.7143,
+        "object_rel_y": 0.0493,
+        "gripper_rel_x": 1.0591,
+        "gripper_rel_y": -10.468
+      },
+      "timestamp": null
+    }
+  },
+  {
+    "ts": 1772160963.9227252,
+    "confirmed_at": 1772161082.256259,
+    "success": true,
+    "feedback": "r\u00f3\u017cna wysoko\u015b\u0107, S3=15 zamiast 5 \u2014 arm sam dostosowa\u0142, held_home=true",
+    "grabbed": true,
+    "s1_start": 90,
+    "s2_start": 90,
+    "s3_start": 60,
+    "grab_s1": 90,
+    "grab_s2": 49,
+    "grab_s3": 15,
+    "grab_vision": {
+      "dx_px": 24,
+      "above_px": 66,
+      "scale": 1.187,
+      "above_mm": 55.6,
+      "tvec3": [
+        48.0,
+        -29.1,
+        532.5
+      ],
+      "tvec4": [
+        68.4,
+        16.3,
+        566.9
+      ]
+    },
+    "held_confirmed": false,
+    "sonar_held_cm": 50.7,
+    "context": {
+      "object_relation": {
+        "object_rel_x": 6.4103,
+        "object_rel_y": -7.0085,
+        "gripper_rel_x": -4.7009,
+        "gripper_rel_y": -13.0484
+      },
+      "timestamp": null
+    }
+  }
+]

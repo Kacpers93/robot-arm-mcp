@@ -164,16 +164,24 @@ Ruch: 1°/krok, 100 ms/krok (maks. ~14s dla 140° zakresu).
 |---|---|
 | `status` | pozycje serw, tryb, uptime |
 | `move_delta(s1..s5)` | ruch delta każdego serwa |
-| `gripper_set(angle)` | ustaw chwytak (80–130) |
+| `gripper_set(angle)` | ustaw chwytak (85–135) |
 | `preset_go(name)` | jedz do presetu |
 | `mode_set(mode)` | manual / auto |
 | `ultrasonic_read` | odczyt sonaru |
 | `vision_detect_pen` | jednorazowa detekcja długopisu kamerą |
 | `vision_stream_start` | uruchom strumień MJPEG na `http://localhost:5800/` |
 | `vision_stream_stop` | zatrzymaj strumień |
-| `arm_geometry_scan` | skan zasigęu ramion (S2/S3 sweep 5°/krok + sonar + kamera) |
-| `track_pen(max_iterations)` | autonomiczne podejście i chwyt długopisu |
+| `arm_geometry_scan` | skan zasięgu ramion (S2/S3 sweep 5°/krok + sonar + kamera) |
+| `track_pen(max_iterations)` | legacy – chwyt bez ArUco |
+| **`track_object()`** | **główny algorytm: S2+S3 + ArUco + sonar, S1=90°** |
+| **`grab_object()`** | **tryb produkcyjny: złap obiekt (bez pętli uczenia)** |
+| **`learning_lesson_run()`** | **jedna lekcja chwytania (track_object + pytanie o wynik)** |
+| **`learning_lesson_confirm()`** | **potwierdź sukces/porażkę lekcji** |
+| **`learning_lesson_pending()`** | **sprawdź czy czeka potwierdzenie** |
+| **`learning_reset()`** | **reset modelu od zera** |
 | `session_log_get` | ostatnie 10 eventów |
+
+> Eksperymentalne: radar scan + dynamiczne S1 → `_archive/radar_and_s1_3d/`
 
 ---
 
@@ -201,34 +209,35 @@ Komendy w testerze:
 
 ---
 
-## track_pen() – jak działa (ArUco-guided, v4)
+## track_object() – jak działa (ArUco-guided, v2 finalny)
 
-Autonomiczny chwyt oparty na wizji ArUco + potwierdzeniu sonarowym.
+Autonomiczny chwyt oparty na wizji ArUco + potwierdzeniu sonarowym. **S1 statyczne = 90°.**
 
 ```
-Phase 0  – otwórz gripper; start PenTracker (wątek tła) + MJPEGServer (http://localhost:5800/)
-Phase 1  – jedź do S2=90°, S3=60° (pozycja startowa podejścia)
-Phase 2  – pętla (maks. 200 kroków):
-  Kamera: pen_x z ID=4; green_x z ID=3 (końcówka grippera)
-  Filtr: zignoruj ID=3 gdy x < 5% szerokości klatki (spoza kadru)
-  Oblicz dx = pen_x − green_x
+Faza 0  – otwórz gripper; start PenTracker (wątek tła) + MJPEGServer (http://localhost:5800/)
+Faza 1  – jedź do S1=90°, S2=TRACK_S2_START (lub adaptive z modelu), S3=TRACK_S3_START
+Faza 2  – pętla (maks. 220 kroków):
+  scale  = marker0.pixel_size / MARKER_SIZE_MM  [px/mm]
+  dx     = marker4_x − marker3_x  (>0 = obiekt dalej → wysuń S2)
+  above  = marker4_y − marker3_y  (>0 = gripper powyżej obiektu ✓)
+  TARGET = 30mm * scale  (gripper 1 znacznik nad obiektem)
 
-  dx > +30px  → zbliż ramię (S2 -= 1, S3 sprzężone: TRACK_S3_RATE = 1.0°/°)
-  |dx| ≤ 30px → WYRÓWNANIE → sonar → dist ≤ 28cm → GRAB
-  dx < -30px  → przewrotka → cofnij (S2 += 1), sprawdź sonar
-
-  Co 8 kroków: backup-sonar (gdy dist ≤ 28cm i |dx| ≤ 60px → GRAB)
-  Koniec zakresu S2=10°: ostateczny sonar + dx check → GRAB albo FAIL
+  dx > +30px  → S2-=1 (wysuń), S3 sprzężony: TRACK_S3_RATE = 1.0°/°
+  dx < -30px  → S2+=1 (cofnij), sprawdź sonar → grab jeśli blisko
+  |dx| ≤ 30px → koryguj S3 niezależnie:
+              above > TARGET+tol → S3-1 (obniż gripper)
+              above < TARGET-tol → S3+1 (podnieś gripper)
+              |above − TARGET| ≤ tol → sonar → GRAB
 
 GRAB:
-  1. S3 += GRAB_S3_LOWER (=14°) → tilt szczypiec w dół (chwyt trzonu, nie końcówki)
+  1. S3 += GRAB_S3_LOWER (=14°) → tilt szczypiec w dół
   2. gripper_set(135) → zamknięcie
-  3. preset_go("home_hold") → powrót
+  3. Potwierdzenie sonarowe: sonar < 8cm @ home → held_home=true
+  4. preset_go("home_hold") → powrót
 ```
 
-**Kierunek S2 (ważne!):** Po wymianie S2↔S4 serwo zamontowane jest odwrotnie.
-- S2 maleje (90→10) = ramię wysuwa się w kierunku długopisu
-- S2 rośnie = ramię cofa się
+**Różne wysokości** (stół, ręka, podłoga) są obsługiwane automatycznie przez niezależną korekcję S3.  
+**Boczne przesunięcia** (S1 ≠ 90°) → zarchiwizowane: `_archive/radar_and_s1_3d/`
 
 ---
 

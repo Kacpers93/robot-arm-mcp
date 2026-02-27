@@ -69,7 +69,11 @@ from robot_config import (     # noqa: F401  (re-export)
     AIM_MAX_ITERS,
     AIM_S1_SIGN,
     APPROACH_STEP_DEG,
+
+    MARKER_SIZE_MM,
+    GRAB_TARGET_ABOVE_MM,
     GRAB_S3_LOWER,
+    GRAB_S2_FLOOR_MIN,
 )
 
 # ── Wygodne słowniki (dla servo_test.py) ──────────────────────────────────────

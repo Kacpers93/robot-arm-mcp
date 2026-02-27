@@ -43,13 +43,15 @@
 
 | Plik | Opis |
 |------|------|
-| `mcp_server.py` | **Główny serwer MCP** — 12 narzędzi (FastMCP, stdio); `track_pen`, `preset_go`, `ultrasonic_read` i in. |
+| `mcp_server.py` | **Główny serwer MCP** — 17 narzędzi (FastMCP, stdio); `track_object`, `grab_object`, `learning_lesson_run`, `preset_go` i in. |
 | `vision_tool.py` | Wizja komputerowa — ArUco (DICT_ARUCO_ORIGINAL), `PenTracker` (wątek tła), `MJPEGServer` (port 5800) |
 | `serial_bridge.py` | Komunikacja JSON ↔ Serial z Arduino; auto-detekcja portu USB |
 | `session_log.py` | Logger eventów → `session.json` (JSONL) |
 | `config.py` | Re-eksport wszystkich parametrów z `config/robot_config.py`; importuj stąd w skryptach Python |
 | `requirements.txt` | Zależności Python (`mcp[cli]`, `pyserial`, `opencv-python`, `numpy`) |
 | `session.json` | Runtime log eventów (JSONL); czyszczony ręcznie |
+| `learning_model.json` | **Model uczenia** — historia udanych prób, parametry grabowania (model_size=7 po 27.02.2026) |
+| `learning_pending.json` | Stan oczekujący potwierdzenia lekcji; zerowany po `learning_lesson_confirm()` |
 
 ### `python/tools/` — narzędzia diagnostyczne
 
@@ -66,7 +68,7 @@
 | Plik | Opis |
 |------|------|
 | `robot_config.py` | **Jedyne miejsce parametrów** — limity serw, prędkości, parametry wizji, `TRACK_S2_START`, `GRAB_S3_LOWER` itd. Generuje `config_generated.h` dla firmware. |
-| `aruco_calibration.json` | Krzywa kalibracyjna grippera — 24 punkty `S2 → x_grippera` z sesji kalibracyjnej; używana przez `track_pen` do interpolacji gdy ID=3 niewidoczny |
+| `aruco_calibration.json` | Krzywa kalibracyjna grippera — 24 punkty `S2 → x_grippera` z sesji kalibracyjnej; używana przez `track_object` do interpolacji gdy ID=3 niewidoczny |
 
 ---
 
@@ -106,6 +108,8 @@ Pusty folder wymagany przez PlatformIO. Testy manualne realizowane przez `python
 | `python/calibrate_arm.py` | Stary interaktywny kalibracyjny (HSV era) — zastąpiony przez `calibrate.py` |
 | `python/vision_preview.py` | Stary debug wizji HSV — crashuje, zastąpiony przez `aruco_test.py` |
 | `python/generate_markers.py` | Generator PNG markerów — jednorazowy, cel osiągnięty |
+| `radar_and_s1_3d/README.md` | Archiwum — dokumentacja usuniętego radaru + dynamicznej korekcji S1 (27.02.2026) |
+| `radar_and_s1_3d/code_snippets.py` | Archiwum — pełny kod `arm_scan_radar` + instrukcja przywrócenia S1 hill-climb |
 
 ---
 
