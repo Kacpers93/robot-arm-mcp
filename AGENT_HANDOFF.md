@@ -344,7 +344,7 @@ Aby przekalibrować (po zmianie mechaniki / nowym montażu):
 |---|---|---|
 | `TRACK_S2_START` | 90° | pozycja startowa S2 (adaptacyjnie obniżana przez model) |
 | `SCAN_S2_END` | 10° | maksymalne wysunięcie (firmware MIN) |
-| `TRACK_S3_RATE` | 1.0 | stopni S3 na 1° S2 (trajektoria bazowa) |
+| `TRACK_S3_RATE` | 0.5 | stopni S3 na 1° S2 (trajektoria bazowa); 0.5 = S3 nie spada na podłogę przy pełnym wysuwie |
 | `AIM_TOL_PX` | 30 px | tolerancja dx (poziom), ~5mm przy typowej skali |
 | `GRAB_TARGET_ABOVE_MM` | 30.0 mm | docelowa wysokość grippera nad obiektem (1 znacznik) |
 | `MARKER_SIZE_MM` | 30.0 mm | fizyczny rozmiar każdego znacznika ArUco |

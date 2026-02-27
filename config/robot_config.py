@@ -91,7 +91,8 @@ SCAN_S3_END   = 10      # kąt końcowy S3 (gdy S2=25)
 # Przy S2=155→25: S3 = 125 + (S2-155)*1.0 → maleje razem z S2.
 TRACK_S2_START  = 90    # kąt startowy S2 dla track_pen [°] – połowa zakresu (90 = neutralny)
 TRACK_S3_START  = 60    # kąt S3 gdy S2=TRACK_S2_START [°] (z kalibracji: S2=90 → S3=60)
-TRACK_S3_RATE   = 1.0   # ilu stopni S3 na 1° S2 (S3 maleje razem z S2)
+TRACK_S3_RATE   = 0.5   # ilu stopni S3 na 1° S2 (S3 maleje razem z S2)
+                        # 0.5: S2=90→S3=60, S2=50→S3=40, S2=10→S3=20 (nie spada na podłogę)
 
 # ─── Parametry celowania (faza AIM w track_pen) ──────────────────────────────
 # Mierzone empirycznie (log 27.02.2026):
